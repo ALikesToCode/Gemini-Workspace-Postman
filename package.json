@@ -1,0 +1,35 @@
+{
+  "name": "gemini-workspace-postman",
+  "version": "1.0.0",
+  "description": "Postman Workspace for Google's Gemini API",
+  "main": "index.js",
+  "scripts": {
+    "update-docs": "node .github/scripts/fetch_api_docs.js",
+    "update-collections": "node .github/scripts/update_collections.js",
+    "test": "newman run collections/gemini_pro.postman_collection.json -e environments/development.postman_environment.json --folder 'Model Information'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/Gemini-Workspace-Postman.git"
+  },
+  "keywords": [
+    "gemini",
+    "postman",
+    "api",
+    "google",
+    "ai"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/Gemini-Workspace-Postman/issues"
+  },
+  "homepage": "https://github.com/yourusername/Gemini-Workspace-Postman#readme",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "postman-collection": "^4.2.1"
+  },
+  "devDependencies": {
+    "newman": "^6.0.0"
+  }
+} 

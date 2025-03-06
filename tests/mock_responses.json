@@ -1,0 +1,377 @@
+{
+  "mockResponses": [
+    {
+      "name": "Generate Content - Success",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/gemini-pro:generateContent"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "This is a mock response from the Gemini Pro model. In a real API call, this would contain AI-generated text based on your prompt. The content would vary based on the input, model parameters, and random seed."
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "safetyRatings": [
+                {
+                  "category": "HARM_CATEGORY_HARASSMENT",
+                  "probability": "NEGLIGIBLE"
+                },
+                {
+                  "category": "HARM_CATEGORY_HATE_SPEECH",
+                  "probability": "NEGLIGIBLE"
+                },
+                {
+                  "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                  "probability": "NEGLIGIBLE"
+                },
+                {
+                  "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                  "probability": "NEGLIGIBLE"
+                }
+              ]
+            }
+          ],
+          "promptFeedback": {
+            "safetyRatings": [
+              {
+                "category": "HARM_CATEGORY_HARASSMENT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_HATE_SPEECH",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "probability": "NEGLIGIBLE"
+              }
+            ]
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "59"
+        }
+      }
+    },
+    {
+      "name": "Generate Content - Safety Filter",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/gemini-pro:generateContent"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "candidates": [],
+          "promptFeedback": {
+            "blockReason": "SAFETY",
+            "safetyRatings": [
+              {
+                "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "probability": "HIGH"
+              },
+              {
+                "category": "HARM_CATEGORY_HARASSMENT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_HATE_SPEECH",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "probability": "NEGLIGIBLE"
+              }
+            ]
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "59"
+        }
+      }
+    },
+    {
+      "name": "Vision API - Success",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/gemini-pro-vision:generateContent"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "This is a mock response for an image analysis. In a real API call, this would contain a detailed description of the image or answers to questions about the image content."
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "safetyRatings": [
+                {
+                  "category": "HARM_CATEGORY_HARASSMENT",
+                  "probability": "NEGLIGIBLE"
+                },
+                {
+                  "category": "HARM_CATEGORY_HATE_SPEECH",
+                  "probability": "NEGLIGIBLE"
+                },
+                {
+                  "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                  "probability": "NEGLIGIBLE"
+                },
+                {
+                  "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                  "probability": "NEGLIGIBLE"
+                }
+              ]
+            }
+          ],
+          "promptFeedback": {
+            "safetyRatings": [
+              {
+                "category": "HARM_CATEGORY_HARASSMENT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_HATE_SPEECH",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "probability": "NEGLIGIBLE"
+              }
+            ]
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "59"
+        }
+      }
+    },
+    {
+      "name": "Embeddings - Success",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/embedding-001:embedContent"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "embedding": {
+            "values": [
+              0.0023064255, -0.009327292, 0.01842227, -0.0028844343, 0.0091261165,
+              -0.0073520676, 0.0010013207, 0.0033831773, -0.0023205927, 0.008672035,
+              -0.0072538224, -0.0010861278, -0.0070953825, 0.0018047197, 0.0027418044,
+              0.0072517274, -0.0023335143, 0.0056242795, 0.0023733688, -0.0010634454,
+              0.0056211846, 0.0065559116, 0.0023150678, 0.0056211846, 0.0065559116,
+              0.0023150678, 0.0056211846, 0.0065559116, 0.0023150678, 0.0056211846
+            ],
+            "statistics": {
+              "truncated": false,
+              "token_count": 10
+            }
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "59"
+        }
+      }
+    },
+    {
+      "name": "Count Tokens - Success",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/gemini-pro:countTokens"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "totalTokens": 42
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "59"
+        }
+      }
+    },
+    {
+      "name": "List Models - Success",
+      "request": {
+        "method": "GET",
+        "url": "/v1beta/models"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "models": [
+            {
+              "name": "models/gemini-pro",
+              "version": "001",
+              "displayName": "Gemini Pro",
+              "description": "The best model for text-only prompts.",
+              "inputTokenLimit": 30720,
+              "outputTokenLimit": 2048,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ]
+            },
+            {
+              "name": "models/gemini-pro-vision",
+              "version": "001",
+              "displayName": "Gemini Pro Vision",
+              "description": "The best model for image and text prompts.",
+              "inputTokenLimit": 12288,
+              "outputTokenLimit": 4096,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ]
+            },
+            {
+              "name": "models/embedding-001",
+              "version": "001",
+              "displayName": "Embedding",
+              "description": "Embeds text into a vector space.",
+              "inputTokenLimit": 2048,
+              "supportedGenerationMethods": [
+                "embedContent",
+                "batchEmbedContents"
+              ]
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "59"
+        }
+      }
+    },
+    {
+      "name": "Get Model Info - Success",
+      "request": {
+        "method": "GET",
+        "url": "/v1beta/models/gemini-pro"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "name": "models/gemini-pro",
+          "version": "001",
+          "displayName": "Gemini Pro",
+          "description": "The best model for text-only prompts.",
+          "inputTokenLimit": 30720,
+          "outputTokenLimit": 2048,
+          "supportedGenerationMethods": [
+            "generateContent",
+            "countTokens"
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "59"
+        }
+      }
+    },
+    {
+      "name": "API Key Invalid",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/gemini-pro:generateContent"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": 401,
+            "message": "API key not valid. Please pass a valid API key.",
+            "status": "UNAUTHENTICATED"
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "Rate Limit Exceeded",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/gemini-pro:generateContent"
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": {
+            "code": 429,
+            "message": "Resource has been exhausted (e.g. check quota).",
+            "status": "RESOURCE_EXHAUSTED"
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-RateLimit-Remaining": "0",
+          "Retry-After": "60"
+        }
+      }
+    },
+    {
+      "name": "Invalid Request",
+      "request": {
+        "method": "POST",
+        "url": "/v1beta/models/gemini-pro:generateContent"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "Invalid value at 'contents[0].parts[0].text' (TYPE_STRING), \"\"",
+            "status": "INVALID_ARGUMENT",
+            "details": [
+              {
+                "@type": "type.googleapis.com/google.rpc.BadRequest",
+                "fieldViolations": [
+                  {
+                    "field": "contents[0].parts[0].text",
+                    "description": "Invalid value at 'contents[0].parts[0].text' (TYPE_STRING), \"\""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    }
+  ]
+} 

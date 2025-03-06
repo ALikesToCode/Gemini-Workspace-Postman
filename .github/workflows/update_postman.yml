@@ -1,0 +1,49 @@
+name: Update Postman Workspace
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'  # Run weekly on Monday at midnight
+  workflow_dispatch:  # Allow manual triggering
+
+jobs:
+  update-postman:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+
+      - name: Install dependencies
+        run: |
+          npm install -g newman
+          npm install axios postman-collection
+
+      - name: Fetch latest Gemini API documentation
+        run: |
+          node .github/scripts/fetch_api_docs.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Update Postman collections
+        run: |
+          node .github/scripts/update_collections.js
+        env:
+          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+          WORKSPACE_ID: ${{ secrets.POSTMAN_WORKSPACE_ID }}
+
+      - name: Validate collections
+        run: |
+          for collection in collections/*.json; do
+            newman run "$collection" --env-var "api_key=${{ secrets.GEMINI_API_KEY }}" --folder "Model Information" || true
+          done
+
+      - name: Commit and push if changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -A
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Postman collections with latest API changes" && git push) 

@@ -1,0 +1,402 @@
+{
+  "info": {
+    "_postman_id": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+    "name": "Gemini Embeddings",
+    "description": "Collection for interacting with Google's Embeddings API for generating vector representations of text",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Text Embeddings",
+      "item": [
+        {
+          "name": "Generate Embeddings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"models/embedding-001\",\n  \"content\": {\n    \"parts\": [\n      {\n        \"text\": \"The quick brown fox jumps over the lazy dog.\"\n      }\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001:embedContent"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Generate embeddings for a single text input. Embeddings are vector representations that can be used for semantic search, clustering, and other machine learning tasks."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Multiple Embeddings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"models/embedding-001\",\n  \"content\": {\n    \"parts\": [\n      {\n        \"text\": \"The quick brown fox jumps over the lazy dog.\"\n      }\n    ]\n  },\n  \"taskType\": \"RETRIEVAL_DOCUMENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001:batchEmbedContents?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001:batchEmbedContents"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Generate embeddings for multiple text inputs in a single request. This example uses the RETRIEVAL_DOCUMENT task type, which is optimized for document retrieval."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Embeddings (Query)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"models/embedding-001\",\n  \"content\": {\n    \"parts\": [\n      {\n        \"text\": \"How do neural networks work?\"\n      }\n    ]\n  },\n  \"taskType\": \"RETRIEVAL_QUERY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001:embedContent"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Generate embeddings optimized for query retrieval. This is useful when implementing semantic search where you need to match queries to documents."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for generating text embeddings with different configurations"
+    },
+    {
+      "name": "Task-Specific Embeddings",
+      "item": [
+        {
+          "name": "Semantic Similarity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"models/embedding-001\",\n  \"content\": {\n    \"parts\": [\n      {\n        \"text\": \"Machine learning is a field of study that gives computers the ability to learn without being explicitly programmed.\"\n      }\n    ]\n  },\n  \"taskType\": \"SEMANTIC_SIMILARITY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001:embedContent"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Generate embeddings optimized for semantic similarity tasks. This is useful for comparing the meaning of different texts."
+          },
+          "response": []
+        },
+        {
+          "name": "Classification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"models/embedding-001\",\n  \"content\": {\n    \"parts\": [\n      {\n        \"text\": \"I absolutely loved this product! It exceeded all my expectations.\"\n      }\n    ]\n  },\n  \"taskType\": \"CLASSIFICATION\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001:embedContent"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Generate embeddings optimized for classification tasks. This is useful for categorizing text into predefined classes."
+          },
+          "response": []
+        },
+        {
+          "name": "Clustering",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"models/embedding-001\",\n  \"content\": {\n    \"parts\": [\n      {\n        \"text\": \"Artificial intelligence is transforming industries across the global economy.\"\n      }\n    ]\n  },\n  \"taskType\": \"CLUSTERING\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001:embedContent"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Generate embeddings optimized for clustering tasks. This is useful for grouping similar texts together without predefined categories."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for generating embeddings optimized for specific machine learning tasks"
+    },
+    {
+      "name": "Batch Operations",
+      "item": [
+        {
+          "name": "Batch Embed Contents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requests\": [\n    {\n      \"model\": \"models/embedding-001\",\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"The quick brown fox jumps over the lazy dog.\"\n          }\n        ]\n      }\n    },\n    {\n      \"model\": \"models/embedding-001\",\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"Machine learning is a subset of artificial intelligence.\"\n          }\n        ]\n      }\n    },\n    {\n      \"model\": \"models/embedding-001\",\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"Neural networks are inspired by the human brain.\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001:batchEmbedContents?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001:batchEmbedContents"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Generate embeddings for multiple texts in a single batch request. This is more efficient than making separate requests for each text."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for batch operations with embeddings"
+    },
+    {
+      "name": "Model Information",
+      "item": [
+        {
+          "name": "Get Embedding Model Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://generativelanguage.googleapis.com/v1beta/models/embedding-001?key={{api_key}}",
+              "protocol": "https",
+              "host": [
+                "generativelanguage",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1beta",
+                "models",
+                "embedding-001"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            },
+            "description": "Get detailed information about the embedding model, including its capabilities and limitations."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for retrieving information about embedding models"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Status code is 200\", function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test(\"Response has expected structure\", function () {",
+          "    var jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.be.an('object');",
+          "    ",
+          "    if (jsonData.embedding) {",
+          "        pm.expect(jsonData.embedding).to.be.an('object');",
+          "        pm.expect(jsonData.embedding.values).to.be.an('array');",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://generativelanguage.googleapis.com/v1beta"
+    }
+  ]
+} 
